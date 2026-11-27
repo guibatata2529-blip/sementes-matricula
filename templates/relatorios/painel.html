@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static estaticos %}
 
 {% block titulo %}Painel{% endblock %}
 
@@ -97,5 +97,5 @@
 
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
-<script src="{% static 'js/painel.js' %}"></script>
+<script src="{% static_versao 'js/painel.js' %}"></script>
 {% endblock %}

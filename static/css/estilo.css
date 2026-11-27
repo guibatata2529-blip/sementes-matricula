@@ -8,7 +8,51 @@ body {
   font-size: 1.05rem;
 }
 
+/* Reserva sempre o espaço da barra de rolagem. Sem isto, ao ir de uma página
+   curta para uma longa a barra aparece, a largura muda e o menu "pula". */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Troca de página suave nos navegadores que suportam (Chrome, Edge, Safari):
+   o menu fica parado e só o conteúdo muda, em vez de a tela piscar. */
+@view-transition {
+  navigation: auto;
+}
+
 .barra-topo {
+  background-color: var(--verde-ong);
+  view-transition-name: barra-topo;
+}
+
+/* Item do menu da página atual: branco, em negrito e sublinhado por uma
+   faixa amarela, para a pessoa saber onde está. */
+.barra-topo .nav-link {
+  border-bottom: 3px solid transparent;
+}
+
+.barra-topo .nav-link.active {
+  color: #fff;
+  font-weight: 600;
+  border-bottom-color: #ffbf47;
+}
+
+/* No celular o menu fica em lista: a faixa vai para o lado esquerdo. */
+@media (max-width: 991.98px) {
+  .barra-topo .nav-link {
+    border-bottom: 0;
+    border-left: 4px solid transparent;
+    padding-left: 0.75rem;
+  }
+
+  .barra-topo .nav-link.active {
+    border-left-color: #ffbf47;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
   background-color: var(--verde-ong);
 }
 
