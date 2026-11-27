@@ -23,6 +23,11 @@ html {
 .barra-topo {
   background-color: var(--verde-ong);
   view-transition-name: barra-topo;
+  /* O view-transition-name cria uma camada própria para a barra. Sem um
+     z-index, os submenus ficariam atrás do conteúdo posicionado da página
+     (ex.: tabelas) e apareceriam cortados. 1030 é o nível do Bootstrap. */
+  position: relative;
+  z-index: 1030;
 }
 
 /* Item do menu da página atual: branco, em negrito e sublinhado por uma
